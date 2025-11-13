@@ -1,0 +1,53 @@
+<!-- public/admin.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard - BookItAll</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hidden { display:none; }
+    .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+    .vehicle-item { padding:10px; border:1px solid #eee; margin-bottom:8px; border-radius:6px; background:#fff; }
+    .vehicle-item small { color:#666; display:block; }
+    button { padding:6px 10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dashboard</h1>
+    <nav>
+      <a href="/">Home</a> | <a href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 id="roleTitle">Dashboard</h2>
+    <p>Welcome, <span id="username"></span> — Role: <strong id="userRole"></strong></p>
+
+    <section id="addSection" class="hidden">
+      <h3>Add Vehicle</h3>
+      <form id="addForm" class="controls">
+        <select name="mode">
+          <option value="bus">Bus</option>
+          <option value="train">Train</option>
+          <option value="flight">Flight</option>
+        </select>
+        <input name="route" placeholder="Mysore to Bangalore" required />
+        <input name="departure_time" placeholder="08:00" required />
+        <input name="date" type="date" required />
+        <input name="total_seats" type="number" placeholder="Total seats" required />
+        <input name="booked_seats" type="number" placeholder="Booked seats" required />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section>
+      <h3>Vehicles</h3>
+      <div id="vehiclesList"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

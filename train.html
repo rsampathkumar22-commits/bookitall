@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BookItAll - Train</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>BookItAll</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="bus.html">Bus</a>
+      <a href="train.html">Train</a>
+      <a href="flight.html">Flight</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Book Your Train</h2>
+      <form>
+        <label for="from">From:</label>
+        <input list="cities" id="from" name="from" placeholder="Enter departure city" />
+
+        <label for="to">To:</label>
+        <input list="cities" id="to" name="to" placeholder="Enter destination city" />
+
+        <label for="date">Date of Travel:</label>
+        <input type="date" id="date" name="date" />
+
+        <button type="submit">Search Train</button>
+
+        <datalist id="cities">
+          <option value="Delhi">
+          <option value="Mumbai">
+          <option value="Bengaluru">
+          <option value="Chennai">
+          <option value="Kolkata">
+          <option value="Hyderabad">
+          <option value="Pune">
+          <option value="Ahmedabad">
+          <option value="Jaipur">
+          <option value="Lucknow">
+        </datalist>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 BookItAll. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.querySelector("form");
+      const resultsContainer = document.createElement("div");
+      resultsContainer.id = "results";
+      form.insertAdjacentElement("afterend", resultsContainer);
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const from = document.getElementById("from").value;
+        const to = document.getElementById("to").value;
+        const date = document.getElementById("date").value;
+        const mode = "train";
+
+        if (!from || !to || !date) {
+          resultsContainer.innerHTML = "<p>Please fill all fields.</p>";
+          return;
+        }
+
+        try {
+          const res = await fetch(`/api/search/${mode}?from=${from}&to=${to}&date=${date}`);
+          const data = await res.json();
+          if (!data.results || data.results.length === 0) {
+            resultsContainer.innerHTML = "<p>No results found.</p>";
+            return;
+          }
+
+          resultsContainer.innerHTML = "<h3>Available Options:</h3>" + data.results.map(r => `
+            <div class="result-card">
+              <p><strong>Operator:</strong> ${r.operator}</p>
+              <p><strong>Departure:</strong> ${r.departure}</p>
+              <p><strong>Arrival:</strong> ${r.arrival}</p>
+              <p><strong>Price:</strong> ₹${r.price}</p>
+            </div>
+          `).join("");
+        } catch (err) {
+          console.error(err);
+          resultsContainer.innerHTML = "<p>Error fetching results.</p>";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
